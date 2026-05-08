@@ -1,0 +1,232 @@
+:root {
+    --color-fondo: #0d0f1a;
+    --color-tarjeta: rgba(255, 255, 255, 0.05);
+    --color-borde: rgba(255, 255, 255, 0.12);
+    --color-acento: #7c6fff;
+    --color-acento-hover: #9b8fff;
+    --color-texto: #e8e8f0;
+    --color-subtexto: #9393a8;
+    --color-exito: #52d48a;
+    --gradiente-fondo: radial-gradient(ellipse at top left, #1a1040 0%, #0d0f1a 60%);
+    --fuente: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --radio: 20px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--gradiente-fondo);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fuente);
+    color: var(--color-texto);
+    padding: 20px;
+}
+
+.tarjeta {
+    background: var(--color-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    padding: 50px 45px;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    animation: aparecerTarjeta 0.5s ease forwards;
+}
+
+@keyframes aparecerTarjeta {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.icono-principal {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 20px;
+    animation: rebote 2.5s ease-in-out infinite;
+}
+
+@keyframes rebote {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.titulo {
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.subtitulo {
+    color: var(--color-subtexto);
+    font-size: 0.95rem;
+    margin-bottom: 35px;
+    line-height: 1.5;
+}
+
+.grupo-campo {
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+.etiqueta {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-subtexto);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.campo-texto {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--color-borde);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--color-texto);
+    font-size: 1rem;
+    font-family: var(--fuente);
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.campo-texto:focus {
+    border-color: var(--color-acento);
+    box-shadow: 0 0 0 3px rgba(124, 111, 255, 0.25);
+}
+
+.campo-texto::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.boton-enviar {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--color-acento), #5b8fff);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: var(--fuente);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    box-shadow: 0 5px 20px rgba(124, 111, 255, 0.4);
+}
+
+.boton-enviar:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(124, 111, 255, 0.5);
+}
+
+.boton-enviar:active:not(:disabled) {
+    transform: translateY(0px);
+}
+
+.boton-enviar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.boton-icono {
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+}
+
+.boton-enviar:hover .boton-icono {
+    transform: translateX(4px);
+}
+
+.tarjeta-resultado {
+    border-color: rgba(124, 111, 255, 0.3);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 60px rgba(124, 111, 255, 0.1);
+}
+
+.etiqueta-resultado {
+    color: var(--color-subtexto);
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+.nombre-animal {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #fff 0%, var(--color-acento) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.nombre-animal.animado {
+    animation: revelarNombre 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes revelarNombre {
+    from { opacity: 0; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.mensaje {
+    color: var(--color-exito);
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 35px;
+}
+
+.boton-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    border: 1px solid var(--color-borde);
+    color: var(--color-subtexto);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.25s, border-color 0.25s, background 0.25s;
+}
+
+.boton-volver:hover {
+    color: var(--color-texto);
+    border-color: var(--color-acento);
+    background: rgba(124, 111, 255, 0.1);
+}
+
+/* media queries */
+@media (max-width: 520px) {
+    .tarjeta {
+        padding: 35px 25px;
+    }
+
+    .titulo {
+        font-size: 1.4rem;
+    }
+
+    .nombre-animal {
+        font-size: 2.2rem;
+    }
+}

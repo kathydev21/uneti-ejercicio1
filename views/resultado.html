@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Animal Favorito - Resultado</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="tarjeta tarjeta-resultado" id="tarjeta-resultado">
+
+        <div class="icono-principal icono-resultado" aria-hidden="true">🐾</div>
+
+        <p class="etiqueta-resultado">Tu animal favorito es:</p>
+
+        <!-- contenedor para el dato dinámico -->
+        <h1 class="nombre-animal" id="nombre-animal"></h1>
+
+        <p class="mensaje">¡Excelente elección! 🎉</p>
+
+        <a href="/" class="boton-volver" id="btn-volver">
+            <span>← Elegir otro animal</span>
+        </a>
+
+    </div>
+
+    <script>
+        // lee el parámetro animal desde la url
+        const parametros = new URLSearchParams(window.location.search);
+        const nombreAnimal = parametros.get('animal');
+        const elementoNombre = document.getElementById('nombre-animal');
+
+        if (nombreAnimal) {
+            // aplica formato al texto extraído
+            const nombreFormateado = nombreAnimal.charAt(0).toUpperCase() + nombreAnimal.slice(1).toLowerCase();
+            elementoNombre.textContent = nombreFormateado;
+            document.title = `tu animal favorito: ${nombreFormateado}`;
+        } else {
+            // redirige si no existe parámetro
+            window.location.href = '/';
+        }
+
+        // ejecuta animación al cargar el elemento
+        window.addEventListener('DOMContentLoaded', function () {
+            if (elementoNombre.textContent) {
+                elementoNombre.classList.add('animado');
+            }
+        });
+
+        elementoNombre.classList.add('animado');
+    </script>
+
+</body>
+</html>

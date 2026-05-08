@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Animal Favorito</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <div class="tarjeta" id="tarjeta-formulario">
+
+        <div class="icono-principal" aria-hidden="true">🐾</div>
+
+        <h1 class="titulo">¿Cuál es tu animal favorito?</h1>
+        <p class="subtitulo">Escribe el nombre del animal que más te gusta</p>
+
+        <!-- formulario que envía los datos mediante post -->
+        <form action="/animal" method="POST" id="formulario-animal">
+
+            <div class="grupo-campo">
+                <label for="nombreAnimal" class="etiqueta">Nombre del animal</label>
+                <input type="text" id="nombreAnimal" name="nombreAnimal" class="campo-texto"
+                    placeholder="Ej: León, Delfín, Águila..." maxlength="50" autocomplete="off" required>
+            </div>
+
+            <button type="submit" class="boton-enviar" id="btn-enviar">
+                <span class="boton-texto">Ver mi animal</span>
+                <span class="boton-icono">→</span>
+            </button>
+
+        </form>
+
+    </div>
+
+    <script>
+        // actualiza el estado del botón al enviar
+        document.getElementById('formulario-animal').addEventListener('submit', function () {
+            const boton = document.getElementById('btn-enviar');
+            boton.querySelector('.boton-texto').textContent = 'cargando...';
+            boton.disabled = true;
+        });
+    </script>
+
+</body>
+
+</html>
